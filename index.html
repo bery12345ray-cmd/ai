@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>나만의 진묘수</title>
+<style>
+/* VOICE quiet and refined, like an architecture studio site: bold presence, quiet execution
+   IDEA the 진묘수 풍경 keyring as a precious object displayed in a calm gallery
+   PICTURE the real keyring cutouts hanging from a thread, swinging and ringing at a touch
+   COLOUR warm ivory ground, soft ink, pastel fields (rose, sage, sky, lilac, butter, peach), periwinkle for actions
+   TYPE Pretendard only: 600 large sentence-case headlines, 500 body, small numbered labels
+   LAYOUT fixed slim nav; hero text left and hanging keyring right; numbered sections; full-screen experience overlay */
+@font-face{font-family:"Pretendard";src:url("PretendardVariable.woff2") format("woff2-variations"),url("PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+:root{color-scheme:light;--bg:#faf7f3;--ink:#2e2b36;--mute:#7a7482;--line:#ebe4dc;--pri:#5f6bb3;--pri2:#4f5aa0;--rose:#f4c6d2;--rose2:#fbe7ed;--sage:#dbe9d8;--sky:#dfe8f7;--lilac:#e9e3f7;--butter:#faefd2;--peach:#fbe3d4;--card:#fff;--f:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 var(--f);letter-spacing:-.015em;overflow-x:clip}
+html.lock,html.lock body{overflow:hidden}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--pri);outline-offset:3px}
+.lb{font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.lb b{color:var(--ink);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;min-height:52px;padding:0 26px;font-weight:700;font-size:16px;background:var(--pri);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--pri2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #d9d0c6}
+.btn.ghost:hover{background:#fff}
+.btn.sm{min-height:44px;font-size:15px;padding:0 18px}
+.btn.ink{background:var(--ink)}
+/* nav */
+.nav{position:fixed;z-index:40;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(20px,4vw);background:rgba(250,247,243,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.logo{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.03em}
+.logo span{font-weight:500;color:var(--mute);margin-left:6px;font-size:13px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:600}
+.nav ul a{text-decoration:none;color:var(--mute)}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:820px){.nav ul{display:none}}
+/* sections */
+.band{padding:clamp(80px,11vw,150px) max(20px,6vw)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;margin-bottom:clamp(40px,6vw,80px)}
+.head h2{margin:0;font-size:clamp(30px,4.4vw,54px);line-height:1.12;font-weight:600;letter-spacing:-.04em;text-wrap:balance}
+@media(max-width:820px){.head{grid-template-columns:1fr;gap:14px}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;padding:96px max(20px,6vw) 48px;max-width:1400px;margin:0 auto;align-items:center}
+.hero h1{margin:16px 0 24px;font-size:clamp(40px,6.2vw,86px);line-height:1.06;font-weight:600;letter-spacing:-.05em}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block}
+.hero p.sub{font-size:clamp(16px,1.5vw,19px);max-width:30em;color:#4c4754;margin:0 0 32px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.hero .scroll{position:absolute;left:max(20px,6vw);bottom:28px}
+.hstage{position:relative;height:min(88svh,780px);align-self:start;margin-top:-96px;overflow:clip}
+.hstage::before{content:"";position:absolute;left:50%;top:58%;width:min(42vw,460px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--rose2),rgba(251,231,237,0) 68%)}
+.hstage .kr{position:absolute;left:50%;top:0;height:92%;transform:translateX(-50%)}
+.hstage .tag{position:absolute;right:0;bottom:18%}
+.hstage .tag2{position:absolute;left:0;top:30%}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:100px;min-height:0}.hstage{height:min(78svh,620px);margin-top:0;order:2}.hero .scroll{display:none}}
+/* keyring swing */
+.kr{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.kr.full{touch-action:none}
+.kr .pend,.kr .low{position:absolute;inset:0;will-change:transform}
+.kr img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.kr .pend::before{content:"";position:absolute;left:var(--tx);bottom:100%;width:1.5px;height:100vh;background:var(--cord,#d7b9c2);transform:translateX(-50%)}
+.kr .rip{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;border:2px solid var(--cord,#e7a1b6);transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;animation:rip 1.1s ease-out forwards}
+@keyframes rip{from{transform:translate(-50%,-50%) scale(.5);opacity:.9}to{transform:translate(-50%,-50%) scale(2);opacity:0}}
+.kr .dg{position:absolute;font-weight:700;font-size:15px;color:var(--deep,#d98aa3);pointer-events:none;animation:dg 1.1s ease-out forwards;white-space:nowrap}
+@keyframes dg{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-36px)}}
+/* philosophy */
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.pil article{border-top:1.5px solid var(--ink);padding-top:22px}
+.pil .dot{display:block;width:44px;height:44px;border-radius:50%;margin:18px 0 26px}
+.pil h3{margin:0 0 10px;font-size:clamp(24px,2.4vw,30px);font-weight:600;letter-spacing:-.03em}
+.pil h3 small{font-size:14px;font-weight:600;color:var(--mute);margin-left:8px;letter-spacing:0}
+.pil p{margin:0;color:#4c4754;max-width:28em}
+@media(max-width:820px){.pil{grid-template-columns:1fr;gap:40px}}
+.marq{overflow:hidden;padding:clamp(20px,4vw,40px) 0;border-block:1px solid var(--line);white-space:nowrap}
+.marq .track{display:inline-flex;gap:.6em;font-size:clamp(56px,10vw,150px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.marq .track span:nth-child(3n+1){color:var(--rose)}
+.marq .track span:nth-child(3n+2){color:#b9d3b4}
+.marq .track span:nth-child(3n){color:#b9c8ee}
+/* collection */
+.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.it{position:relative;background:var(--tone);border-radius:28px;padding:20px 20px 22px;display:grid;grid-template-rows:auto auto auto;overflow:hidden}
+.it .top{display:flex;justify-content:space-between}
+.it .box{position:relative;height:clamp(250px,30vw,380px);margin:4px 0 10px;overflow:hidden}
+.it .kr{position:absolute;left:50%;top:0;height:96%;transform:translateX(-50%)}
+.it h3{margin:0;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.03em}
+.it .area{display:inline-block;justify-self:start;margin:6px 0 8px;background:rgba(255,255,255,.75);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.it p{margin:0 0 14px;font-size:15px;color:#4c4754}
+.it .go{border:0;background:transparent;padding:0;min-height:44px;font-weight:700;font-size:15px;color:var(--ink);display:inline-flex;gap:8px;align-items:center;justify-self:start}
+.it .go i{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;font-style:normal;transition:transform .3s}
+.it .go:hover i{transform:translateX(4px)}
+@media(max-width:980px){.col{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.it{padding:14px 14px 16px;border-radius:22px}.it .box{height:230px}.it p{font-size:14px}.it h3{font-size:19px}}
+/* steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding-top:30px}
+.steps .rail{position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+.steps .prog{position:absolute;left:0;right:0;top:0;height:2px;background:var(--pri);transform-origin:left;transform:scaleX(1)}
+.steps li{list-style:none}
+.steps .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:14px;font-weight:700;margin-bottom:18px}
+.steps h3{margin:0 0 6px;font-size:21px;font-weight:600}
+.steps p{margin:0;font-size:15px;color:#4c4754}
+.steps .t{display:block;margin-top:8px}
+ol.steps{margin:0;padding-left:0}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr;gap:28px}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
+/* story */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1.5px solid var(--ink);padding-top:28px}
+.stats b{display:block;font-size:clamp(40px,5vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats b small{font-size:.42em;margin-left:4px;letter-spacing:-.02em}
+.stats span{font-size:15px;color:#4c4754}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr;row-gap:32px}}
+.story{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);margin-top:clamp(56px,8vw,110px);align-items:center}
+.story .fig{position:relative;background:var(--rose2);border-radius:32px;aspect-ratio:1.25;display:grid;place-items:center;overflow:hidden}
+.story .fig img{width:72%}
+.story .fig .lb{position:absolute;left:22px;bottom:18px}
+.story p{margin:0 0 16px;font-size:17px;color:#4c4754;max-width:34em}
+.story p:first-child{font-size:clamp(22px,2.4vw,30px);line-height:1.35;color:var(--ink);font-weight:600;letter-spacing:-.03em}
+@media(max-width:820px){.story{grid-template-columns:1fr}}
+/* final */
+.final{background:var(--lilac)}
+.final h2{margin:0 0 28px;font-size:clamp(40px,6.4vw,92px);line-height:1.05;font-weight:600;letter-spacing:-.05em}
+.codef{display:flex;gap:8px;max-width:560px;margin-top:14px}
+.codef input{flex:1;min-height:52px;border:1.5px solid #d4cbe6;border-radius:99px;padding:0 20px;font-size:16px;background:#fff}
+.cnote{font-size:14px;color:var(--mute);margin-top:8px;min-height:1.4em}
+footer{padding:48px max(20px,6vw) 56px;font-size:13px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr}}
+/* experience overlay */
+.exp{position:fixed;inset:0;z-index:60;background:var(--bg);display:none}
+.exp.on{display:block}
+.xbar{position:absolute;z-index:20;top:0;left:0;right:0;height:60px;padding:env(safe-area-inset-top) max(16px,3vw) 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:14px}
+.xbar .r{justify-self:end;display:flex;gap:6px}
+.pill{border:0;background:#fff;border-radius:99px;min-height:38px;padding:0 14px;font-size:13px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}
+.dots{display:flex;gap:5px}
+.dots i{width:6px;height:6px;border-radius:9px;background:#d8d0c8;transition:.4s}
+.dots i.on{background:var(--ink);width:20px}
+.scene{position:absolute;inset:0;padding-top:calc(60px + env(safe-area-inset-top));display:none;grid-template-rows:minmax(0,1fr) auto}
+.scene.on{display:grid}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden}
+.ui{position:relative;z-index:3;padding:0 16px calc(18px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:10px}
+.disc{position:absolute;left:50%;top:50%;width:min(80vw,58svh,520px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--dc,var(--rose2))}
+.xlab{position:absolute;z-index:2;font-size:13px;line-height:1.4;font-weight:600;color:var(--mute);white-space:nowrap}
+.xlab b{display:block;color:var(--ink);font-weight:700}
+.sheet{width:min(100%,560px);background:var(--card);border-radius:28px;padding:18px;box-shadow:0 24px 50px -30px rgba(60,40,70,.35)}
+.who{display:inline-flex;align-items:center;font-size:12px;font-weight:700;background:var(--rose2);color:#9c4b66;border-radius:99px;padding:3px 11px;margin-bottom:8px}
+.say{font-size:18px;font-weight:600;line-height:1.5;min-height:3em;margin:0 0 12px;text-wrap:pretty}
+.say small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;background:#f4f0eb;border-radius:99px;min-height:44px;padding:0 16px;font-weight:600;font-size:15px}
+.chip:hover{background:#ece6df}
+.chip.main{background:var(--pri);color:#fff}
+.namef{display:flex;gap:8px;width:100%}
+.namef input{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px}
+.note{font-size:13px;color:var(--mute)}
+/* dig */
+.arch{position:relative;z-index:2;width:min(76vw,320px,calc((100svh - 300px)*.8));aspect-ratio:.8;padding:15px;border-radius:50% 50% 22px 22px/38% 38% 22px 22px;background:linear-gradient(160deg,#fffdf9,#eee5d9 70%,#e2d6c6);box-shadow:inset 0 3px 0 #fff,inset 0 -8px 0 rgba(150,120,90,.12),0 30px 50px -26px rgba(90,70,60,.4)}
+.hole{position:relative;width:100%;height:100%;border-radius:50% 50% 10px 10px/36% 36% 10px 10px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#5a4a5c 0,#2c2533 50%,#1d1922);box-shadow:inset 0 6px 14px rgba(0,0,0,.5)}
+.hole::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 45%,rgba(255,244,236,.95),rgba(251,214,226,.45) 30%,transparent 60%);opacity:calc(var(--p,0)*.95);transition:opacity .6s}
+.eyes{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:flex;gap:26%;width:44%;justify-content:center;opacity:calc(var(--p,0)*1.2);transition:opacity .6s}
+.eyes i{width:16%;aspect-ratio:.62;border-radius:99px;background:#fff;box-shadow:0 0 14px 4px #f6b9cb,0 0 40px 10px rgba(246,185,203,.5)}
+.wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:5px;padding:5px;touch-action:none}
+.wall:focus-visible{outline-offset:-4px}
+.brick{position:relative;border-radius:10px;background:linear-gradient(170deg,#fffaf3,#f1e7da);box-shadow:inset 0 2px 0 #fff,inset 0 -5px 0 rgba(150,110,90,.1),0 0 0 3px #e6dbcd;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.brick svg{width:76%;height:76%;pointer-events:none}
+.brick.loose{transform:rotate(-4deg) translateY(2px)}
+.brick.press{animation:wob .18s linear infinite;transition:none}
+.brick.drag{transition:none;cursor:grabbing}
+.brick.gone{visibility:hidden}
+@keyframes wob{25%{translate:1.5px 0;rotate:1.2deg}75%{translate:-1.5px 0;rotate:-1.2deg}}
+.fly{position:fixed;z-index:80;pointer-events:none;margin:0}
+.puff{position:fixed;z-index:79;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);animation:puff 1.8s ease-out forwards}
+@keyframes puff{from{opacity:.95;transform:translate(-50%,-50%) scale(.3)}to{opacity:0;transform:translate(-50%,-160%) scale(1.8)}}
+.dust{position:fixed;z-index:79;width:5px;height:5px;border-radius:2px;background:#cdb8a6;pointer-events:none;animation:dust .7s ease-in forwards}
+@keyframes dust{to{transform:translate(var(--dx),70px);opacity:0}}
+.flash{position:fixed;inset:0;z-index:90;background:#fff9f5;opacity:0;pointer-events:none;transition:opacity .5s}
+.flash.on{opacity:1}
+.cap{font-weight:600;font-size:17px;text-align:center;min-height:2.8em;max-width:440px;text-wrap:balance}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mute)}
+.meter .bar{width:140px;height:6px;border-radius:9px;background:#ebe3da;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--pri);border-radius:9px;transition:width .4s}
+/* wake */
+.figw{position:relative;z-index:2;width:min(70vw,360px,44svh)}
+.figw img{width:100%;transition:filter 1.6s}
+.figw.stone img{filter:grayscale(1) brightness(1.04) contrast(.82)}
+.figw .glow{position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(251,214,226,.5) 35%,transparent 65%);opacity:0;pointer-events:none}
+/* make */
+.mk{position:relative;height:100%;width:100%}
+.mk .kr{position:absolute;left:50%;top:0;height:94%;transform:translateX(-50%)}
+.ttag{position:absolute;z-index:3;left:50%;bottom:4px;transform:translateX(-50%);background:#fff;border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 10px 24px -14px rgba(60,40,70,.4)}
+.panel{width:min(100%,600px);background:var(--card);border-radius:28px;padding:14px;box-shadow:0 24px 50px -30px rgba(60,40,70,.35);display:grid;gap:12px}
+.thms{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px}
+.thms::-webkit-scrollbar{display:none}
+.th{flex:none;width:76px;border:0;border-radius:18px;background:var(--tone);padding:6px 4px 6px;display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:700;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+.th img{height:56px;width:auto;object-fit:contain}
+.th.on{box-shadow:inset 0 0 0 2px var(--pri)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.form label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--mute)}
+.form label.w{grid-column:1/-1}
+.form input,.form textarea{border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;font-size:16px;font-weight:600;color:var(--ink);background:#fff;resize:none;width:100%}
+.cmt{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600;min-height:2.6em}
+.cmt .who{margin:0;flex:none}
+.hold{position:relative;border:0;border-radius:99px;min-height:52px;padding:0 24px 0 56px;font-weight:700;font-size:16px;background:var(--pri);color:#fff;user-select:none;touch-action:none;-webkit-user-select:none;justify-self:end}
+.hold .ring{position:absolute;left:10px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:conic-gradient(#fff calc(var(--h,0)*1turn),rgba(255,255,255,.3) 0)}
+.hold .ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--pri)}
+.mkfoot{display:flex;justify-content:flex-end}
+@media(max-width:520px){.th{width:64px}.th img{height:44px}.panel{gap:9px;padding:12px}}
+/* chime */
+.cbox{position:relative;width:100%;height:100%}
+.cbox .kr{position:absolute;left:50%;top:0;height:86%;transform:translateX(-50%)}
+.quote{font-weight:600;font-size:16px;text-align:center;max-width:460px;min-height:4.6em;text-wrap:balance}
+.hint{font-size:14px;font-weight:600;color:var(--mute)}
+/* card */
+.flip{position:relative;z-index:2;width:min(84vw,340px,calc((100svh - 230px)*.62));aspect-ratio:.62;perspective:1200px}
+.fc{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:28px;box-shadow:0 34px 60px -32px rgba(60,40,70,.45);padding:18px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.face.b{transform:rotateY(180deg);grid-template-rows:auto 1fr auto;background:var(--tone,var(--lilac))}
+.chd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.chd h3{margin:0;font-size:clamp(18px,5vw,22px);line-height:1.25;font-weight:700;letter-spacing:-.03em}
+.chd small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.seal{flex:none;width:48px;height:48px;border-radius:10px;background:var(--rose);color:#8a3550;display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1.05;text-align:center;transform:rotate(4deg);box-shadow:inset 0 0 0 3px var(--rose),inset 0 0 0 4.5px rgba(255,255,255,.8)}
+.mini{position:relative;overflow:hidden;margin:6px -18px}
+.mini .kr{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+.cft{display:grid;gap:4px;font-size:12px;color:var(--mute);font-weight:600}
+.cft .msg{font-size:16px;color:var(--ink);font-weight:700;line-height:1.4}
+.cft .tt{justify-self:start;background:var(--tone,var(--rose2));color:var(--ink);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.face.b h3{margin:0 0 10px;font-size:22px;font-weight:700}
+.face.b ol{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14px;font-weight:500;align-content:start}
+.face.b .btn{justify-self:start}
+.share{display:none;position:fixed;z-index:70;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),520px);background:#fff;border-radius:24px;padding:16px;box-shadow:0 30px 60px -20px rgba(60,40,70,.45)}
+.share.on{display:grid;gap:8px}
+.share textarea{width:100%;height:110px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;resize:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.foot{font-size:12px;color:var(--mute);text-align:center;max-width:560px;line-height:1.5}
+.lk{border:0;background:transparent;font-weight:700;font-size:13px;color:var(--pri);min-height:32px;padding:0 4px}
+/* gift */
+.env{position:relative;z-index:3;width:min(76vw,320px);aspect-ratio:1.45;border:0;padding:0;border-radius:20px;background:linear-gradient(170deg,#fffaf4,#f6e9e0);box-shadow:0 30px 44px -26px rgba(90,60,70,.5)}
+.env::before{content:"";position:absolute;inset:0 0 40% 0;background:linear-gradient(170deg,#fdf2ec,#f4e1d8);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:20px 20px 0 0}
+.env .wax{position:absolute;left:50%;top:60%;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbd1dc,#ee9fb5 65%,#d97c97);color:#fff;font-weight:800;font-size:21px;display:grid;place-items:center;box-shadow:0 6px 10px -4px rgba(120,40,60,.4)}
+.env .to{position:absolute;left:0;right:0;bottom:12px;font-size:14px;font-weight:700}
+.gbox{position:absolute;inset:0;visibility:hidden}
+.gbox .kr{position:absolute;left:50%;top:0;height:92%;transform:translateX(-50%)}
+.letter{position:absolute;z-index:6;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));width:min(92vw,460px);transform:translateX(-50%);background:#fff;border-radius:28px;padding:22px;box-shadow:0 30px 60px -24px rgba(60,40,70,.45);display:none;gap:10px}
+.letter.on{display:grid}
+.letter p{margin:0;font-size:19px;font-weight:700;line-height:1.45}
+.letter small{color:var(--mute);font-weight:600}
+.ar{position:fixed;inset:0;z-index:85;background:#1d1a22;display:none;overflow:hidden}
+.ar.on{display:block}
+#arBg,#arVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar.live #arBg,.ar:not(.live) #arVid{display:none}
+.ar:not(.live):not(.hasbg){background:linear-gradient(180deg,#e9e3f7,#faf7f3)}
+.ar:not(.live):not(.hasbg) #arBg{display:none}
+.ar.live #arPick{display:none}
+.shot{position:fixed;inset:0;z-index:95;background:rgba(30,26,34,.88);display:none;place-items:center;padding:20px}
+.shot.on{display:grid}
+.shot .in{display:grid;gap:12px;justify-items:center;max-height:100%}
+.shot img{max-height:70svh;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.shot p{color:#fff;margin:0;font-size:14px;font-weight:600;text-align:center}
+.arHost{position:absolute;z-index:2}
+.arK{position:relative;height:var(--sz,55svh)}
+.arK .kr{height:100%}
+.grip{position:absolute;top:-16px;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;border:2.5px solid #fff;background:rgba(95,107,179,.9);z-index:3;touch-action:none;cursor:move;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.arUi{position:absolute;z-index:4;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),520px);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:24px;padding:14px;display:grid;gap:10px}
+.arUi .rg{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--mute)}
+.arUi input[type=range]{flex:1;accent-color:var(--pri);min-height:32px}
+.arTop{position:absolute;z-index:4;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;align-items:center}
+.arTop .lb{background:rgba(255,255,255,.85);border-radius:99px;padding:6px 12px}
+label.btn{cursor:pointer}
+@media(max-height:700px){.cap{font-size:15px;min-height:2.6em}.say{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="lotus" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#e8c3cd" stroke-width="3"/>
+  <circle cx="50" cy="50" r="35" fill="none" stroke="#eed6db" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <g fill="#fbeef0" stroke="#dca2b2" stroke-width="2">
+   <path id="pt" d="M50 50C41 39 42 24 50 15C58 24 59 39 50 50Z"/>
+   <use href="#pt" transform="rotate(45 50 50)"/><use href="#pt" transform="rotate(90 50 50)"/><use href="#pt" transform="rotate(135 50 50)"/><use href="#pt" transform="rotate(180 50 50)"/><use href="#pt" transform="rotate(225 50 50)"/><use href="#pt" transform="rotate(270 50 50)"/><use href="#pt" transform="rotate(315 50 50)"/>
+  </g>
+  <circle cx="50" cy="50" r="9" fill="#f5d3dc" stroke="#dca2b2" stroke-width="2"/>
+ </symbol>
+</defs></svg>
+
+<nav class="nav" aria-label="주요 메뉴">
+ <a class="logo" href="#top">진묘수<span>Jinmyosu</span></a>
+ <ul><li><a href="#philosophy">철학</a></li><li><a href="#collection">컬렉션</a></li><li><a href="#experience">체험</a></li><li><a href="#story">이야기</a></li></ul>
+ <button class="btn sm" type="button" data-start>만들기</button>
+</nav>
+
+<main id="top">
+ <section class="hero">
+  <div>
+   <div class="lb rv0">(00) <b>무령왕릉 진묘수</b> · 백제 525</div>
+   <h1><span class="ln"><span>1,442년 동안</span></span><span class="ln"><span>문을 지킨 수호수,</span></span><span class="ln"><span>이제 당신의 하루를</span></span><span class="ln"><span>지킵니다.</span></span></h1>
+   <p class="sub rv0">왕릉의 문지기 진묘수가 작은 풍경 키링이 되었습니다. 손끝으로 문을 열고, 나를 지켜줄 진묘수를 빚어, 소중한 사람에게 맑은 소리로 건네보세요.</p>
+   <div class="row rv0"><button class="btn" type="button" data-start>나만의 진묘수 만들기</button><a class="btn ghost" href="#final" id="toCode">선물 코드로 열기</a></div>
+  </div>
+  <div class="hstage" id="hstage">
+   <div class="lb tag2">(흔들어 보세요)<br><b>풍경 키링</b></div>
+   <div class="lb tag" style="text-align:right">벚꽃 유리 종<br><b>마음·관계</b></div>
+  </div>
+  <div class="lb scroll">Scroll to discover ↓</div>
+ </section>
+
+ <section class="band" id="philosophy">
+  <div class="wrap">
+   <div class="head"><div class="lb rv">(01) <b>철학</b></div><h2 class="rv">왕의 잠을 지키던 문지기가, 소중한 사람의 하루를 지키는 소리가 되었습니다.</h2></div>
+   <div class="pil">
+    <article class="rv"><div class="lb">(01)</div><span class="dot" style="background:var(--rose)"></span><h3>지킨다<small>Guard</small></h3><p>진묘수는 무령왕릉 널길에서 바깥을 향해 서 있던 돌짐승이에요. 나쁜 기운이 주인의 잠을 깨우지 못하게 지키는 것이 그의 일이었습니다.</p></article>
+    <article class="rv"><div class="lb">(02)</div><span class="dot" style="background:var(--sage)"></span><h3>깨어난다<small>Awake</small></h3><p>1971년, 도굴되지 않은 왕릉의 문이 열렸을 때 가장 먼저 사람을 맞이한 것이 진묘수였습니다. 그 순간을 손끝으로 다시 엽니다.</p></article>
+    <article class="rv"><div class="lb">(03)</div><span class="dot" style="background:var(--sky)"></span><h3>울린다<small>Ring</small></h3><p>옛사람들은 맑은 풍경 소리가 나쁜 기운을 쫓는다고 믿었어요. 이제 진묘수는 작은 종 아래 매달려, 흔들릴 때마다 깨어 있음을 알립니다.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+ <section class="band" id="collection">
+  <div class="wrap">
+   <div class="head"><div class="lb rv">(02) <b>컬렉션</b></div><h2 class="rv">여섯 가지 마음, 여섯 개의 풍경.</h2></div>
+   <div class="col" id="col"></div>
+  </div>
+ </section>
+
+ <section class="band" id="experience" style="background:#fff">
+  <div class="wrap">
+   <div class="head"><div class="lb rv">(03) <b>체험</b></div><h2 class="rv">손끝으로 여는 5분의 의식.</h2></div>
+   <ol class="steps" id="steps">
+    <span class="rail"></span><span class="prog"></span>
+    <li class="rv"><span class="n" style="background:var(--butter)">01</span><h3>발굴</h3><p>연꽃무늬 전돌을 눌러 흔들고, 끌어내 떼어냅니다.</p><span class="lb t">약 1분</span></li>
+    <li class="rv"><span class="n" style="background:var(--rose2)">02</span><h3>깨어남</h3><p>1,442년 만에 깨어난 진묘수가 그대가 누구인지 묻습니다.</p><span class="lb t">2~3분</span></li>
+    <li class="rv"><span class="n" style="background:var(--sage)">03</span><h3>빚기</h3><p>지키고 싶은 마음에 맞는 풍경을 고르고 이름을 새깁니다.</p><span class="lb t">약 2분</span></li>
+    <li class="rv"><span class="n" style="background:var(--sky)">04</span><h3>풍경</h3><p>살짝 건드리면 한 번, 크게 흔들면 여러 번 '딸랑' 울립니다.</p><span class="lb t">30초</span></li>
+    <li class="rv"><span class="n" style="background:var(--lilac)">05</span><h3>부적</h3><p>수호 부적으로 건네면, 받는 사람이 흔들어 메시지를 엽니다.</p><span class="lb t">30초</span></li>
+   </ol>
+   <div class="cta rv"><button class="btn" type="button" data-start>지금 문 열기</button></div>
+  </div>
+ </section>
+
+ <section class="band" id="story">
+  <div class="wrap">
+   <div class="head"><div class="lb rv">(04) <b>이야기</b></div><h2 class="rv">도굴되지 않은 채 열린 백제의 왕릉.</h2></div>
+   <div class="stats">
+    <div class="rv"><b data-n="1971">1971</b><span>공주 송산리, 배수로 공사 중 발견</span></div>
+    <div class="rv"><b data-n="1442">1,442<small>년</small></b><span>왕비가 합장된 529년부터 문이 열리기까지</span></div>
+    <div class="rv"><b data-n="2906">2,906<small>점</small></b><span>출토 유물 108종 (집계에 따라 4,600여 점)</span></div>
+    <div class="rv"><b data-n="31">31<small>cm</small></b><span>진묘수의 높이. 길이는 약 48cm</span></div>
+   </div>
+   <div class="story">
+    <div class="rv">
+     <p>문을 열자, 왕의 관보다 먼저 바깥을 노려보던 진묘수가 있었습니다.</p>
+     <p>널길에는 왕과 왕비의 지석 두 장이 나란히 놓여 있었고, 그 위에 오수전 한 꾸러미가 올려져 있었습니다. 지석에 "사마왕"이라는 이름이 남아, 무령왕릉은 주인이 밝혀진 유일한 삼국시대 왕릉이 되었습니다.</p>
+     <p>진묘수는 머리에 쇠뿔 하나, 몸 양옆에 불꽃 같은 날개를 지닌 돌짐승으로, 국보로 지정되어 국립공주박물관에 있습니다.</p>
+    </div>
+    <div class="fig rv"><img src="img/fig_pink.png" alt="분홍빛 진묘수 키링 피규어. 구름 갈기와 벚꽃 무늬"><div class="lb">(Figure) <b>벚꽃 진묘수</b></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band final" id="final">
+  <div class="wrap">
+   <div class="lb rv">(05) <b>시작</b></div>
+   <h2 class="rv" style="margin-top:20px">그대도 누군가를<br>지키고 싶느냐?</h2>
+   <div class="row rv" style="justify-content:flex-start"><button class="btn" type="button" data-start>나만의 진묘수 만들기</button></div>
+   <form class="codef rv" id="codeForm"><input id="codeIn" placeholder="받은 선물 코드를 붙여 넣으세요" autocomplete="off" aria-label="선물 코드"><button class="btn ink" type="submit">열기</button></form>
+   <div class="cnote" id="cnote">선물 받은 수호 부적이 있다면 코드를 붙여 넣어 열어보세요.</div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b style="color:var(--ink)">나만의 진묘수</b><br>무령왕릉 진묘수(석수)를 모티브로 한 인터랙티브 풍경 키링</div>
+  <ul>
+   <li>진묘수의 말과 움직임은 연출이며, 부적은 효력이 아니라 마음을 담아 건네는 상징이에요.</li>
+   <li>연꽃무늬 전돌은 무령왕릉 전돌 문양을 모티브로 했습니다. 원형: 무령왕릉 석수(국보), 국립공주박물관 소장.</li>
+   <li>자료: <a href="https://theme.archives.go.kr/next/koreaOfRecord/royalTomb.do">국가기록원 무령왕릉 발굴 기록</a> · <a href="https://encykorea.aks.ac.kr/Article/E0028448">한국민족문화대백과사전 무령왕릉 석수</a></li>
+  </ul>
+ </div>
+</footer>
+
+<!-- experience overlay -->
+<div class="exp" id="exp" role="dialog" aria-modal="true" aria-label="나만의 진묘수 체험">
+ <div class="xbar">
+  <b>나만의 진묘수</b>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="r"><button class="pill" id="mute" type="button" aria-pressed="false">소리 켜짐</button><button class="pill" id="close" type="button">닫기</button></div>
+ </div>
+
+ <section class="scene" id="s-dig" aria-label="발굴">
+  <div class="stage">
+   <div class="disc" style="--dc:#f3ece4"></div>
+   <div class="arch"><div class="hole" id="hole"><div class="eyes" aria-hidden="true"><i></i><i></i></div><div class="wall" id="wall" tabindex="0" aria-label="연꽃무늬 전돌 벽. 스페이스 키로 벽돌을 하나씩 떼어냅니다."></div></div></div>
+   <div class="xlab" style="left:max(14px,calc(50% - 260px));top:12%">(01)<b>널길 입구</b></div>
+   <div class="xlab" style="right:max(14px,calc(50% - 260px));bottom:14%;text-align:right">1971.07.08<b>오후 4시</b></div>
+  </div>
+  <div class="ui">
+   <div class="cap" id="cap" aria-live="polite"></div>
+   <div class="meter"><span id="left">남은 전돌 12</span><span class="bar"><i id="bar"></i></span></div>
+   <div class="note" style="text-align:center">꾹 누르면 흔들리고, 바깥으로 끌어내면 빠져요. 톡톡 두 번 쳐도, 스페이스 키로도 떼어낼 수 있어요.</div>
+  </div>
+ </section>
+
+ <section class="scene" id="s-wake" aria-label="진묘수 깨어남">
+  <div class="stage">
+   <div class="disc"></div>
+   <div class="figw stone" id="figw"><img src="img/fig_pink.png" alt="진묘수"><div class="glow"></div></div>
+   <div class="xlab" style="left:max(14px,calc(50% - 250px));top:12%">(02)<b>석수 · 국보</b></div>
+   <div class="xlab" style="right:max(14px,calc(50% - 250px));bottom:14%;text-align:right">지석 2매<b>오수전 한 꾸러미</b></div>
+  </div>
+  <div class="ui">
+   <div class="sheet" id="sheet">
+    <span class="who">진묘수</span>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="chips" id="chips"></div>
+    <div class="note" style="margin-top:10px">이 진묘수는 실제 유물을 바탕으로 상상해 만든 도슨트예요.</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="scene" id="s-make" aria-label="나만의 진묘수 빚기">
+  <div class="stage"><div class="disc" id="mkDisc"></div><div class="mk" id="mk"></div><div class="ttag" id="ttag"></div></div>
+  <div class="ui">
+   <div class="panel">
+    <div class="thms" id="thms" role="group" aria-label="풍경 테마"></div>
+    <div class="form">
+     <label>지킬 사람<input id="fR" maxlength="10" placeholder="받는 사람"></label>
+     <label>만든 사람<input id="fN" maxlength="10"></label>
+     <label class="w">부적 문구 (40자)<input id="fG" maxlength="40"></label>
+    </div>
+    <div class="cmt"><span class="who">진묘수</span><span id="cmt"></span></div>
+    <div class="mkfoot"><button class="hold" id="hold" type="button"><span class="ring"></span>3초 눌러 봉인하기</button></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="scene" id="s-chime" aria-label="풍경">
+  <div class="stage"><div class="disc" id="chDisc"></div><div class="cbox" id="cbox"></div>
+   <div class="xlab" style="left:max(14px,calc(50% - 250px));top:24%">(04)<b>풍경</b></div>
+  </div>
+  <div class="ui">
+   <div class="quote" id="quote"></div>
+   <div class="row"><button class="btn ghost arGo" type="button">내 공간에 걸어보기</button><button class="btn" id="toCard" type="button">수호 부적으로 만들기</button></div>
+  </div>
+ </section>
+
+ <section class="scene" id="s-card" aria-label="수호 부적">
+  <div class="stage">
+   <div class="flip" id="flip"><div class="fc" id="fc">
+    <div class="face">
+     <div class="chd"><div><small>수호부(守護符)</small><h3 id="cTitle"></h3></div><div class="seal">守<br>護</div></div>
+     <div class="mini" id="mini"></div>
+     <div class="cft"><span class="tt" id="cType"></span><div class="msg" id="cMsg"></div><div id="cBy"></div><div>원형: 무령왕릉 석수(국보), 국립공주박물관 소장</div></div>
+    </div>
+    <div class="face b" id="cBack">
+     <h3>진묘수와 무령왕릉</h3>
+     <ol>
+      <li>1971년 7월, 배수로 공사 중 발견된 무령왕릉은 도굴되지 않은 채로 문을 열었어요.</li>
+      <li>문을 열었을 때 널길에서 바깥을 향해 서 있던 것이 진묘수(석수)예요.</li>
+      <li>지석에 "사마왕"이라는 이름이 남아, 주인이 밝혀진 유일한 삼국시대 왕릉이 되었어요.</li>
+     </ol>
+     <button class="btn sm" id="again2" type="button">나도 만들기</button>
+    </div>
+   </div></div>
+  </div>
+  <div class="ui">
+   <div class="row"><button class="btn sm ghost" id="flipBtn" type="button">뒤집기</button><button class="btn sm" id="copyBtn" type="button">선물 코드 복사</button><button class="btn sm ink" id="preview" type="button">받는 화면 보기</button><button class="btn sm ghost arGo" type="button">내 공간에 걸기</button></div>
+   <div class="foot">부적은 효력이 아니라 마음을 담아 건네는 상징이에요. <button class="lk" id="restart" type="button">처음부터</button></div>
+  </div>
+  <div class="share" id="share"><b id="shareMsg"></b><textarea id="shareText" readonly></textarea><button class="btn sm ink" type="button" id="shareX">닫기</button></div>
+ </section>
+
+ <section class="scene" id="s-gift" aria-label="받은 수호 부적">
+  <div class="stage"><div class="disc" id="gDisc"></div><div class="gbox" id="gbox"></div><button class="env" id="env" type="button"><span class="wax">守</span><span class="to" id="envTo"></span></button></div>
+  <div class="ui"><div class="hint" id="gHint">봉투를 눌러 열어보세요</div></div>
+  <div class="letter" id="letter"><small id="lFrom"></small><p id="lMsg"></p><small id="lType"></small><div class="note">"그대도 누군가를 지키고 싶느냐?"</div><button class="btn" id="lGo" type="button">나도 진묘수 만들기</button></div>
+ </section>
+</div>
+<div class="ar" id="ar" role="dialog" aria-modal="true" aria-label="내 공간에 풍경 걸기">
+ <video id="arVid" playsinline muted autoplay></video>
+ <img id="arBg" alt="내가 찍은 공간 사진">
+ <div class="arTop"><span class="lb"><b>내 공간의 풍경</b></span><button class="pill" id="arX" type="button">닫기</button></div>
+ <div class="arHost" id="arHost"><button class="grip" id="grip" type="button" aria-label="풍경을 걸 위치 옮기기"></button><div class="arK" id="arK"></div></div>
+ <div class="arUi">
+  <div class="hint" id="arHint">파란 점을 끌어 걸 위치를 정하고, 풍경을 손끝으로 흔들어 보세요.</div>
+  <div class="rg">크기<input type="range" id="arSize" min="25" max="85" value="55" aria-label="풍경 크기"></div>
+  <div class="row"><label class="btn sm ghost" for="arFile" id="arPick">사진 찍어 걸기</label><button class="btn sm" id="arShot" type="button">사진으로 남기기</button></div>
+ </div>
+</div>
+<input type="file" id="arFile" accept="image/*" capture="environment" hidden>
+<div class="shot" id="shot" role="dialog" aria-modal="true" aria-label="찍은 사진"><div class="in"><img id="shotImg" alt="내 공간에 걸린 진묘수 풍경 사진"><p id="shotMsg">사진을 길게 눌러 저장하세요.</p><div class="row"><button class="btn sm" id="shotShare" type="button" hidden>공유하기</button><button class="btn sm ghost" id="shotX" type="button" style="color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)">닫기</button></div></div></div>
+<div class="flash" id="flash"></div>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const G=window.gsap||null;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const A=G&&!RM;
+if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jong=w=>{const c=String(w).trim().slice(-1).charCodeAt(0)-0xAC00;return c>=0&&c<11172?c%28!==0:false};
+const josa=(w,a,b)=>w+(jong(w)?a:b);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+/* ---------- data ---------- */
+const T={
+ sakura:{n:'벚꽃',en:'Blossom',area:'마음·관계',img:'k_sakura',w:225,h:494,tx:.53,s:.559,sx:.542,tone:'#fbe5ec',cord:'#e9a7ba',deep:'#c96f8d',pitch:1900,q:'내 마음과 관계',line:'네 마음이 다치지 않게, 이 진묘수가 곁에 있을게.',desc:'봄볕처럼 다정한 마음과 관계를 지켜요.',say:'벚꽃은 짧게 피어 오래 기억된다. 그대의 마음도 그리 지키겠다.'},
+ lotus:{n:'연꽃',en:'Lotus',area:'건강',img:'k_lotus',w:251,h:496,tx:.514,s:.558,sx:.526,tone:'#e4efdf',cord:'#9fbf92',deep:'#5f8a55',pitch:1500,q:'내 건강',line:'아프지 말라고, 잠들지 않는 문지기를 보내.',desc:'흙탕물 위에서도 맑게 피는 몸과 마음.',say:'내 주인의 방 벽에도 연꽃이 피어 있었다. 맑고 단단한 기운이다.'},
+ wave:{n:'물결',en:'Wave',area:'새 출발·여행',img:'k_wave',w:234,h:496,tx:.532,s:.558,sx:.532,tone:'#e1eaf8',cord:'#8fabdc',deep:'#4f73b8',pitch:1750,q:'새로운 시작',line:'어디로 떠나든, 이 진묘수가 물길을 지켜줄 거야.',desc:'낯선 길 위의 첫걸음을 지켜요.',say:'나는 문 밖을 1,442년 동안 바라보았다. 이제 그대가 나아갈 길을 보겠다.'},
+ sun:{n:'해돋이',en:'Sunrise',area:'시험·취업',img:'k_sun',w:243,h:482,tx:.541,s:.5,sx:.54,tone:'#f7e7d3',cord:'#c9a46c',deep:'#a36a33',pitch:1050,q:'내 시험과 취업',line:'이번 시험, 이 진묘수가 지켜줄 거야.',desc:'다시 떠오르는 해처럼, 도전하는 아침을.',say:'놋쇠 종은 소리가 깊다. 떨리는 아침에 그대를 붙잡아 줄 것이다.'},
+ star:{n:'별자리',en:'Constellation',area:'꿈·소중한 사람',img:'k_star',w:255,h:483,tx:.506,s:.497,sx:.516,tone:'#ebe5f8',cord:'#ab9de0',deep:'#7a68be',pitch:2100,q:'내 꿈과 소중한 사람',line:'네가 꾸는 꿈까지, 이 진묘수가 밤새 지켜줄게.',desc:'밤에도 잠들지 않는 문지기처럼.',say:'밤에도 잠들지 않는 것이 문지기의 일이다. 별을 헤며 지키겠다.'},
+ citrus:{n:'귤',en:'Citrus',area:'재물·풍요',img:'k_citrus',w:238,h:481,tx:.548,s:.501,sx:.553,tone:'#fbefdc',cord:'#e7cfa6',deep:'#c9782f',pitch:1300,q:'내 지갑',line:'새는 돈 없게, 이 진묘수가 지갑 앞을 지킬 거야.',desc:'주렁주렁 열린 열매처럼 넉넉하게.',say:'내 주인은 오수전을 치르고 이 땅을 샀다. 재물을 지키는 일이라면 자신 있다.'}
+};
+const PINK={img:'k_pink',w:330,h:998,tx:.515,s:.627,sx:.512,cord:'#e3b3c1',deep:'#c96f8d',pitch:1950};
+const cfg={t:'sakura',n:'',r:'',g:'',j:''};
+const typeName=k=>`${T[k].n} 수호수`;
+
+/* ---------- audio ---------- */
+let ac=null,master=null,muted=false,rain=null;
+function audio(){
+ if(ac){if(ac.state==='suspended')ac.resume();return ac}
+ try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;const comp=ac.createDynamicsCompressor();master.connect(comp).connect(ac.destination)}catch(e){ac=null}
+ return ac;
+}
+document.addEventListener('pointerdown',audio,{once:true,capture:true});
+function noiseBuf(sec){const b=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function ding(v=1,base=1600){
+ if(!ac||muted)return;const t=ac.currentTime,f=base*(1+(Math.random()-.5)*.07);
+ [[1,1,2.6],[2.76,.42,1.4],[5.4,.2,.6],[8.93,.1,.3]].forEach(([r,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2*a*v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d*(.6+v*.6));o.connect(g).connect(master);o.start(t);o.stop(t+d*1.3)});
+}
+function burst(sec,freq,q,vol,type='bandpass'){
+ if(!ac||muted)return;const t=ac.currentTime,s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf(sec);fl.type=type;fl.frequency.value=freq;fl.Q.value=q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+sec);s.connect(fl).connect(g).connect(master);s.start(t);
+}
+function thud(){
+ if(!ac||muted)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.3);g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(master);o.start(t);o.stop(t+.4);burst(.25,400,.7,.22,'lowpass');
+}
+function startRain(){if(!ac||rain)return;const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf(2);s.loop=true;fl.type='lowpass';fl.frequency.value=1400;g.gain.value=muted?0:.05;s.connect(fl).connect(g).connect(master);s.start();rain={s,g}}
+function stopRain(){if(rain){rain.g.gain.setTargetAtTime(0,ac.currentTime,.4);const r=rain;setTimeout(()=>{try{r.s.stop()}catch(e){}},2000);rain=null}}
+$('#mute').onclick=e=>{muted=!muted;e.currentTarget.textContent=muted?'소리 꺼짐':'소리 켜짐';e.currentTarget.setAttribute('aria-pressed',muted);if(rain)rain.g.gain.value=muted?0:.05;if(!muted){audio();ding(.5)}};
+
+/* ---------- swinging keyring ---------- */
+const swings=new Set();
+const vis=new IntersectionObserver(es=>es.forEach(e=>{if(e.target._sw)e.target._sw.vis=e.isIntersecting}));
+class Swing{
+ constructor(host,d,opt={}){
+  this.d=d;this.th=opt.th||0;this.om=0;this.ph=0;this.pv=0;this.vis=true;this.label=opt.label!==false;this.onDing=opt.onDing||null;
+  const el=document.createElement('div');el.className='kr'+(opt.full?' full':'');
+  el.style.cssText=`aspect-ratio:${d.w}/${d.h};--tx:${d.tx*100}%;--cord:${d.cord};--deep:${d.deep}`;
+  const src=`img/${d.img}.png`;
+  el.innerHTML=`<div class="pend" style="transform-origin:${d.tx*100}% 0"><img src="${src}" alt="${esc(opt.alt||'풍경 키링')}" style="clip-path:inset(0 0 ${(100-d.s*100).toFixed(1)}% 0)" draggable="false"><div class="low" style="transform-origin:${d.sx*100}% ${d.s*100}%"><img src="${src}" alt="" style="clip-path:inset(${(d.s*100-.4).toFixed(1)}% 0 0 0)" draggable="false"></div></div>`;
+  host.innerHTML='';host.append(el);this.el=el;el._sw=this;this.pend=el.querySelector('.pend');this.low=el.querySelector('.low');
+  let drag=null;
+  el.addEventListener('pointerdown',e=>{audio();drag={x:e.clientX,m:0,id:e.pointerId,cap:false}});
+  el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;drag.m+=Math.abs(dx);if(!drag.cap&&drag.m>4){try{el.setPointerCapture(drag.id)}catch(_){}drag.cap=true}const w=Math.max(el.clientWidth,120);this.om=Math.max(-8,Math.min(8,this.om+dx/w*3.2))});
+  const up=()=>{if(!drag)return;if(drag.m<6)this.om+=(this.th>0?1:this.th<0?-1:(Math.random()<.5?-1:1))*1.4;drag=null};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',()=>{drag=null});
+  vis.observe(el);swings.add(this);this.draw();
+ }
+ draw(){this.pend.style.transform=`rotate(${(this.th+(this.tilt||0)).toFixed(4)}rad)`;this.low.style.transform=`rotate(${this.ph.toFixed(4)}rad)`}
+ step(dt){
+  if(!this.el.isConnected){swings.delete(this);return}
+  if(!this.vis||!this.el.offsetParent)return;
+  const K=24,C=.5,a=-K*Math.sin(this.th)-C*this.om,po=this.om;
+  this.om+=a*dt;this.th+=this.om*dt;
+  if(Math.abs(this.th)>.9){this.th=Math.sign(this.th)*.9;this.om*=-.4}
+  const pa=-55*this.ph-2.6*this.pv-a*.8;this.pv+=pa*dt;this.ph=Math.max(-.7,Math.min(.7,this.ph+this.pv*dt));
+  if(po*this.om<0&&Math.abs(this.th)>.04)this.strike(Math.min(1,Math.abs(this.th)/.5));
+  this.draw();
+ }
+ strike(v){
+  ding(.25+v*.75,this.d.pitch);if(v>.4)vib(12);
+  const r=document.createElement('i');r.className='rip';r.style.left=this.d.tx*100+'%';r.style.top=this.d.s*45+'%';this.pend.append(r);setTimeout(()=>r.remove(),1200);
+  if(this.label){const t=document.createElement('span');t.className='dg';t.textContent='딸랑';t.style.left=(this.th>0?-18:78)+'%';t.style.top=this.d.s*30+'%';this.el.append(t);setTimeout(()=>t.remove(),1200)}
+  this.onDing&&this.onDing(v);
+ }
+}
+let lastT=performance.now();
+(function loop(now){const dt=Math.min(.033,(now-lastT)/1000);lastT=now;swings.forEach(s=>s.step(dt));requestAnimationFrame(loop)})(lastT);
+
+/* ---------- landing ---------- */
+const hero=new Swing($('#hstage'),PINK,{th:.22,alt:'벚꽃 유리 종 아래 분홍 진묘수가 매달린 풍경 키링'});
+$('#col').innerHTML=Object.entries(T).map(([k,d],i)=>`<article class="it rv" style="--tone:${d.tone}"><div class="top lb"><span>(0${i+1})</span><span>${d.en}</span></div><div class="box" data-k="${k}"></div><h3>${d.n}</h3><span class="area">${d.area}</span><p>${d.desc}</p><button class="go" type="button" data-start="${k}">이 풍경 만들기 <i>→</i></button></article>`).join('');
+$$('#col .box').forEach((b,i)=>new Swing(b,T[b.dataset.k],{th:(i%2?-1:1)*.12,label:false,alt:T[b.dataset.k].n+' 풍경 키링'}));
+$('#track').innerHTML=Array.from({length:4},()=>'<span>지킨다</span><span>깨어난다</span><span>울린다</span>').join('');
+$('#toCode').onclick=e=>{e.preventDefault();$('#final').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('#codeIn').focus({preventScroll:true}),700)};
+$('#codeForm').onsubmit=e=>{e.preventDefault();audio();const g=decode($('#codeIn').value);if(g){openExp();openGift(g)}else $('#cnote').textContent='선물 코드를 읽지 못했어요. JMS로 시작하는 코드를 통째로 붙여 넣어 주세요.'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(!b)return;audio();if(b.dataset.start&&T[b.dataset.start])cfg.t=b.dataset.start;openExp();startDig()});
+
+if(A){
+ G.from('.nav',{y:-30,opacity:0,duration:.9,ease:'power3.out'});
+ G.from('.hero .ln>span',{yPercent:110,duration:1.2,stagger:.09,ease:'power4.out',delay:.1});
+ G.from('.hero .rv0',{y:24,opacity:0,duration:1,stagger:.1,ease:'power3.out',delay:.5});
+ G.from('#hstage .kr',{y:-window.innerHeight*.6,duration:2,ease:'elastic.out(1,.55)',delay:.2});
+ G.from('#hstage .lb',{opacity:0,duration:1,delay:1.4,stagger:.2});
+ G.utils.toArray('.rv').forEach(el=>G.from(el,{y:48,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+ G.fromTo('#track',{xPercent:0},{xPercent:-40,ease:'none',scrollTrigger:{trigger:'.marq',start:'top bottom',end:'bottom top',scrub:1}});
+ G.fromTo('.steps .prog',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 80%',end:'bottom 55%',scrub:true}});
+ G.from('.pil .dot',{scale:0,duration:1,ease:'back.out(2)',stagger:.15,scrollTrigger:{trigger:'.pil',start:'top 80%',once:true}});
+ $$('.stats b').forEach(b=>{const n=+b.dataset.n,o={v:0};ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>G.to(o,{v:n,duration:1.8,ease:'power2.out',onUpdate:()=>{b.firstChild.nodeValue=(n===1971?String(Math.round(o.v)):Math.round(o.v).toLocaleString('en-US'))}})})});
+ ScrollTrigger.create({trigger:'#collection',start:'top 70%',once:true,onEnter:()=>[...swings].forEach((s,i)=>{if(s!==hero)s.om+=(i%2?-1:1)*.9})});
+}
+
+/* ---------- experience shell ---------- */
+const exp=$('#exp');
+function openExp(){
+ if(exp.classList.contains('on'))return;
+ exp.classList.add('on');document.documentElement.classList.add('lock');
+ if(A)G.fromTo(exp,{clipPath:'circle(0% at 50% 100%)'},{clipPath:'circle(150% at 50% 100%)',duration:1.1,ease:'power3.inOut',clearProps:'clipPath'});
+}
+function closeExp(){
+ stopRain();const done=()=>{exp.classList.remove('on');document.documentElement.classList.remove('lock');$$('.scene').forEach(s=>s.classList.remove('on'));$('#share').classList.remove('on')};
+ if(A)G.to(exp,{opacity:0,duration:.5,onComplete:()=>{done();G.set(exp,{opacity:1})}});else done();
+}
+$('#close').onclick=closeExp;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&exp.classList.contains('on'))closeExp()});
+function go(id){
+ $$('.scene').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+ const i=['dig','wake','make','chime','card'].indexOf(id);
+ $$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+ if(id!=='dig')stopRain();
+ if(A){const sc=$('#s-'+id);G.fromTo(sc.querySelectorAll('.stage > :not(.gbox)'),{opacity:0,y:30},{opacity:1,y:0,duration:.9,stagger:.06,ease:'power3.out'});G.fromTo(sc.querySelectorAll('.ui > *'),{opacity:0,y:24},{opacity:1,y:0,duration:.8,stagger:.08,delay:.2,ease:'power3.out'})}
+}
+function setTone(){const d=T[cfg.t];['#mkDisc','#chDisc','#gDisc'].forEach(s=>$(s).style.setProperty('--dc',d.tone));$('#cBack').style.setProperty('--tone',d.tone);$('#cType').style.setProperty('--tone',d.tone)}
+
+/* ---------- dig ---------- */
+const wall=$('#wall'),hole=$('#hole'),TOTAL=12;let removed=0;
+const CAPS={0:'1971년 7월 5일, 배수로를 파던 삽 끝에 벽돌 하나가 걸렸다. 첫 벽돌을 꼭 눌러보세요.',2:'틈새로 하얀 김이 새어 나온다.',4:'마지막으로 이 문이 닫힌 것은 529년, 왕비가 함께 묻힌 해였다.',7:'어둠 속에서 무언가 바깥을 바라보고 있다.',10:'도굴되지 않은 왕릉. 1,442년 동안 아무도 이 문을 열지 않았다.',11:'마지막 한 장.'};
+function startDig(){
+ Object.assign(cfg,{r:'',g:'',j:''});asked.clear();
+ wall.innerHTML=Array.from({length:TOTAL},(_,i)=>`<div class="brick" data-i="${i}"><svg viewBox="0 0 100 100"><use href="#lotus"/></svg></div>`).join('');
+ removed=0;hole.style.setProperty('--p',0);$('#bar').style.width='0';$('#left').textContent='남은 전돌 12';$('#cap').textContent=CAPS[0];
+ wall.querySelectorAll('.brick').forEach(bindBrick);
+ go('dig');startRain();
+ if(A)G.from('#wall .brick',{opacity:0,scale:.8,duration:.6,stagger:{each:.04,from:'center'},ease:'back.out(2)',delay:.4});
+}
+function spawnDust(r){for(let i=0;i<6;i++){const d=document.createElement('i');d.className='dust';d.style.left=r.left+Math.random()*r.width+'px';d.style.top=r.bottom-4+'px';d.style.setProperty('--dx',(Math.random()*30-15)+'px');document.body.append(d);setTimeout(()=>d.remove(),800)}}
+function spawnPuff(x,y,n=3){for(let i=0;i<n;i++){const p=document.createElement('i');p.className='puff';const s=40+Math.random()*60;p.style.cssText=`left:${x+(Math.random()*40-20)}px;top:${y}px;width:${s}px;height:${s}px;animation-delay:${i*.15}s`;document.body.append(p);setTimeout(()=>p.remove(),2300)}}
+function bindBrick(b){
+ let st=null;
+ b.addEventListener('pointerdown',e=>{if(b.classList.contains('gone'))return;e.preventDefault();b.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,vx:0,vy:0,m:0};b.classList.add('press');spawnDust(b.getBoundingClientRect());burst(.18,900,1.2,.1);vib(15)});
+ b.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;st.vx=e.clientX-st.lx;st.vy=e.clientY-st.ly;st.lx=e.clientX;st.ly=e.clientY;st.m=Math.hypot(dx,dy);if(st.m>8){b.classList.remove('press');b.classList.add('drag');b.style.transform=`translate(${dx*.45}px,${dy*.45}px) rotate(${dx*.08}deg)`}if(st.m>70){const s=st;st=null;pop(b,s.vx*1.2,s.vy*1.2)}});
+ const end=()=>{if(!st)return;const s=st;st=null;b.classList.remove('press','drag');b.style.transform='';if(s.m<10){if(b.classList.contains('loose'))pop(b);else{b.classList.add('loose');vib(10)}}};
+ b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+}
+function pop(b,vx,vy){
+ if(b.classList.contains('gone'))return;
+ const r=b.getBoundingClientRect(),wr=wall.getBoundingClientRect();
+ if(vx===undefined||Math.hypot(vx,vy)<4){const cx=r.left+r.width/2-(wr.left+wr.width/2);vx=(cx>=0?1:-1)*(4+Math.random()*4);vy=-6-Math.random()*4}
+ const f=b.cloneNode(true);f.classList.remove('press','drag','loose');f.classList.add('fly');f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;transform:none`;document.body.append(f);
+ b.classList.add('gone');b.classList.remove('press','drag','loose');b.style.transform='';
+ let x=0,y=0,a=0,va=vx*.8,sc=1;const t0=performance.now();
+ vx=Math.max(-26,Math.min(26,vx));vy=Math.max(-26,Math.min(26,vy));
+ (function fl(now){const t=(now-t0)/1000;vy+=1.1;x+=vx;y+=vy;a+=va;sc+=.012;f.style.transform=`translate(${x}px,${y}px) rotate(${a}deg) scale(${sc})`;f.style.opacity=Math.max(0,1-Math.max(0,t-.5)*2);if(t<1.1)requestAnimationFrame(fl);else f.remove()})(t0);
+ setTimeout(thud,260);vib(30);spawnPuff(r.left+r.width/2,r.top+r.height/2,removed%2?2:3);
+ removed++;const p=removed/TOTAL;hole.style.setProperty('--p',p.toFixed(2));$('#bar').style.width=p*100+'%';$('#left').textContent='남은 전돌 '+(TOTAL-removed);
+ if(CAPS[removed]){$('#cap').textContent=CAPS[removed];if(A)G.from('#cap',{opacity:0,y:8,duration:.5})}
+ if(removed>=TOTAL)finale();
+}
+wall.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();audio();const b=wall.querySelector('.brick:not(.gone)');if(b)pop(b)}});
+async function finale(){
+ $('#cap').textContent='하얀 빛이 널길로 쏟아진다.';ding(.7,980);
+ await wait(900);$('#flash').classList.add('on');await wait(700);
+ go('wake');wake();await wait(200);$('#flash').classList.remove('on');
+}
+
+/* ---------- wake + docent ---------- */
+const fw=$('#figw'),say=$('#say'),chips=$('#chips');let uname='나그네',typing=null;const asked=new Set();
+async function line(text,sub){
+ const my=Symbol();typing=my;chips.innerHTML='';say.textContent='';
+ for(const ch of text){if(typing!==my)break;say.textContent+=ch;await wait(24)}
+ say.textContent=text;if(sub){const s=document.createElement('small');s.textContent=sub;say.append(s)}
+}
+$('#sheet').addEventListener('click',e=>{if(e.target.closest('.say'))typing=null});
+function choose(list){chips.innerHTML='';list.forEach(([t,fn,main])=>{const b=document.createElement('button');b.type='button';b.className='chip'+(main?' main':'');b.textContent=t;b.onclick=()=>{audio();fn()};chips.append(b)});if(A)G.from(chips.children,{opacity:0,y:10,duration:.4,stagger:.05})}
+async function wake(){
+ fw.classList.add('stone');say.textContent='';chips.innerHTML='';
+ if(A){G.set('#figw .glow',{opacity:0,scale:.6});G.fromTo('#figw',{y:20,scale:.96},{y:0,scale:1,duration:1.2,ease:'power2.out'})}
+ await wait(900);ding(.5,520);
+ if(A)G.to('#figw .glow',{opacity:1,scale:1.15,duration:1.2,yoyo:true,repeat:1,ease:'sine.inOut'});
+ await wait(1000);fw.classList.remove('stone');
+ await wait(1400);ding(.8,1180);vib(40);
+ if(A)G.fromTo('#figw',{y:0},{y:-22,duration:.35,yoyo:true,repeat:1,ease:'power2.out'});
+ await wait(500);t1();
+}
+async function t1(){
+ await line('1,442년 동안 이 문을 지켰다. 그대는 누구인가?');
+ chips.innerHTML=`<form class="namef" id="nameF"><input id="nameIn" maxlength="10" placeholder="이름이나 별명" autocomplete="off" aria-label="이름"><button class="chip main" type="submit">답하기</button></form>`;
+ $('#nameF').onsubmit=e=>{e.preventDefault();uname=$('#nameIn').value.trim()||'나그네';cfg.n=uname;t1b()};
+}
+async function t1b(){await line(`${uname}… 낯선 이름이로구나.`,'1,442년은 왕비가 함께 묻히고 문이 마지막으로 닫힌 529년부터, 그대들이 문을 연 1971년까지다.');choose([['그런데 넌 누구야?',t2,1]])}
+async function t2(){
+ if(!asked.size)await line('나는 무덤을 지키는 짐승, 진묘수다. 나쁜 기운이 내 주인의 잠을 깨우지 못하게 하는 것이 내 일이었지.');
+ const c=[];
+ if(!asked.has('h'))c.push(['뿔은 왜 하나야?',async()=>{asked.add('h');await line('머리 위 쇠뿔 하나가 내 자랑이었다. 녹이 슬어 지금은 뿌리만 남았지만.');t2()}]);
+ if(!asked.has('w'))c.push(['날개도 있어?',async()=>{asked.add('w');await line('몸 양옆의 불꽃 무늬가 날개다. 날지는 못한다. 지키는 데 날 필요는 없지.');t2()}]);
+ c.push(['네 주인은 누구야?',t3,1]);choose(c);
+}
+async function t3(){await line('내 앞의 돌판을 보아라. "영동대장군 백제 사마왕이 62세 되던 계묘년(523) 5월 7일 붕어하시고…" 내 주인은 사마, 무령왕이다.','이 지석 덕분에 주인이 밝혀진 삼국시대 왕릉은 이곳이 유일하다.');t3c()}
+function t3c(){
+ const c=[];
+ if(!asked.has('coin'))c.push(['돌판 위 동전은 뭐야?',async()=>{asked.add('coin');await line('오수전이다. 내 주인은 토지신에게 돈을 치르고 이 땅을 샀다. 그 증서가 매지권이지. 나는 그 땅을 지킨다.');t3c()}]);
+ if(!asked.has('dig'))c.push(['발굴은 어떻게 됐어?',async()=>{asked.add('dig');await line('그대들은 하룻밤 만에 이 안의 유물을 모두 꺼내 갔다. 너무 급하게 깨웠지.','훗날 한국 고고학이 가장 아프게 반성하는 발굴로 남았다 들었다.');t3c()}]);
+ c.push(['계속 들려줘',t4,1]);choose(c);
+}
+async function t4(){await line(`${uname}, 요즘 그대는 무엇으로부터 지켜지고 싶은가?`);choose(Object.entries(T).map(([k,d])=>[d.q,()=>{cfg.t=k;cfg.g=d.line;t5()}]))}
+async function t5(){await line('나는 이제 이 문을 떠날 수 없다. 대신 그대를 지킬 새 진묘수를 빚어보겠느냐?',`그대의 답을 듣고 ${T[cfg.t].n} 풍경을 먼저 골라두었다.`);choose([['빚어볼래',()=>{go('make');renderMake(true)},1]])}
+
+/* ---------- make ---------- */
+let mkSwing=null;
+function renderMake(first){
+ setTone();const d=T[cfg.t];
+ mkSwing=new Swing($('#mk'),d,{full:true,th:.25,label:false,alt:d.n+' 풍경 키링'});
+ $('#ttag').textContent=(cfg.r?josa(cfg.r,'을','를')+' 지키는 ':'')+typeName(cfg.t);
+ $('#thms').innerHTML=Object.entries(T).map(([k,v])=>`<button class="th${k===cfg.t?' on':''}" style="--tone:${v.tone}" data-k="${k}" type="button" aria-pressed="${k===cfg.t}"><img src="img/${v.img}.png" alt="">${v.n}</button>`).join('');
+ if(first){cfg.n=cfg.n||uname;$('#fR').value=cfg.r;$('#fN').value=cfg.n;cfg.g=cfg.g||d.line;$('#fG').value=cfg.g;$('#cmt').textContent=d.say}
+}
+$('#thms').addEventListener('click',e=>{const b=e.target.closest('.th');if(!b)return;const old=T[cfg.t].line;cfg.t=b.dataset.k;if(!cfg.g||cfg.g===old){cfg.g=T[cfg.t].line;$('#fG').value=cfg.g}$('#cmt').textContent=T[cfg.t].say;renderMake();ding(.35,T[cfg.t].pitch);if(A)G.from('#mk .kr',{y:-60,opacity:0,duration:1,ease:'elastic.out(1,.6)'})});
+$('#fR').oninput=e=>{cfg.r=e.target.value.trim();$('#ttag').textContent=(cfg.r?josa(cfg.r,'을','를')+' 지키는 ':'')+typeName(cfg.t)};
+$('#fN').oninput=e=>{cfg.n=e.target.value.trim()};
+$('#fG').oninput=e=>{cfg.g=e.target.value};
+const hold=$('#hold');let hT=null,hS=0;
+function holdTick(){const p=Math.min(1,(performance.now()-hS)/3000);hold.style.setProperty('--h',p);if(mkSwing)mkSwing.om+=(Math.random()-.5)*.6*p;if(p>=1){hT=null;sealDone();return}hT=requestAnimationFrame(holdTick)}
+hold.addEventListener('pointerdown',e=>{e.preventDefault();audio();hold.setPointerCapture(e.pointerId);hS=performance.now();hT=requestAnimationFrame(holdTick);$('#cmt').textContent='그대로… 숨을 불어넣는 중이다.'});
+const holdEnd=()=>{if(hT){cancelAnimationFrame(hT);hT=null;hold.style.setProperty('--h',0);$('#cmt').textContent='3초 동안 꾹 누르고 있어야 혼이 깃든다.'}};
+hold.addEventListener('pointerup',holdEnd);hold.addEventListener('pointercancel',holdEnd);
+hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!hT){e.preventDefault();hS=performance.now();hT=requestAnimationFrame(holdTick)}});
+hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')holdEnd()});
+hold.addEventListener('click',e=>e.preventDefault());
+async function sealDone(){
+ hold.style.setProperty('--h',0);
+ if(!cfg.n)cfg.n=uname;if(!cfg.r)cfg.r=cfg.n;if(!cfg.g)cfg.g=T[cfg.t].line;
+ vib([30,40,60]);ding(.8,T[cfg.t].pitch*.6);setTimeout(()=>ding(.7,T[cfg.t].pitch),160);
+ $('#cmt').textContent='깨어났다. 이제 이 아이가 그대 곁의 문지기다.';
+ await wait(700);$('#flash').classList.add('on');await wait(500);
+ go('chime');startChime();await wait(150);$('#flash').classList.remove('on');
+}
+
+/* ---------- chime ---------- */
+const QUOTES=['딸랑. 들리느냐.','"나는 1,442년 동안 잠들지 않고 문을 지켰다."','"이제 이 작은 소리로 그대의 소중한 이를 지키겠다."','"딸랑, 소리가 날 때마다 내가 깨어 있음을 알거라."'];
+function startChime(){
+ setTone();let n=0;
+ $('#quote').innerHTML='손끝으로 풍경을 흔들어 보세요.<br><span class="hint">살짝 건드리면 한 번, 크게 흔들면 여러 번 울려요.</span>';
+ const s=new Swing($('#cbox'),T[cfg.t],{full:true,alt:T[cfg.t].n+' 풍경',onDing:()=>{n++;if(n>=7)$('#quote').innerHTML=QUOTES.slice(1).join('<br>');else if(n===1||n%2===0)$('#quote').textContent=QUOTES[Math.min(3,Math.floor(n/2))]}});
+ if(A)G.from('#cbox .kr',{y:-window.innerHeight*.7,duration:1.8,ease:'elastic.out(1,.5)',onComplete:()=>{s.om=1.1}});else s.om=1.1;
+}
+$('#toCard').onclick=()=>{go('card');renderCard()};
+
+/* ---------- card ---------- */
+let flipped=false;
+function renderCard(){
+ setTone();const who=cfg.r||cfg.n||uname,d=T[cfg.t];
+ $('#cTitle').textContent=`${josa(who,'을','를')} 지키는 진묘수`;
+ $('#cType').textContent=(cfg.j?cfg.j+' · ':'')+typeName(cfg.t)+' · '+d.area;
+ $('#cMsg').textContent=cfg.g||d.line;
+ $('#cBy').textContent=`1,442년의 문지기가 빚어 보냄 · 만든 사람 ${cfg.n||uname}`;
+ new Swing($('#mini'),d,{full:true,th:.2,label:false,alt:d.n+' 풍경'});
+ flipped=false;if(G)G.set('#fc',{rotationY:0});else $('#fc').style.transform='';$('#share').classList.remove('on');
+ if(A)G.fromTo('#flip',{rotationY:-25,rotationX:8},{rotationY:0,rotationX:0,duration:1.2,ease:'power3.out'});
+}
+$('#flipBtn').onclick=()=>{flipped=!flipped;if(G)G.to('#fc',{rotationY:flipped?180:0,duration:A?1:0,ease:'power3.inOut'});else $('#fc').style.transform=flipped?'rotateY(180deg)':''};
+$('#again2').onclick=()=>startDig();
+$('#restart').onclick=()=>startDig();
+
+/* gift code */
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function encode(c){
+ const by=new TextEncoder().encode(JSON.stringify({t:c.t,n:c.n,r:c.r,g:c.g,j:c.j||''}));let bits=0,val=0,out='';
+ for(const b of by){val=(val<<8)|b;bits+=8;while(bits>=5){out+=AL[(val>>>(bits-5))&31];bits-=5}val&=(1<<bits)-1}
+ if(bits)out+=AL[(val<<(5-bits))&31];return 'JMS'+out;
+}
+function decode(s){
+ try{const m=String(s).toUpperCase().match(/JMS([A-HJ-NP-Z2-9]{8,})/);if(!m)return null;
+  let bits=0,val=0;const out=[];for(const ch of m[1]){val=(val<<5)|AL.indexOf(ch);bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8;val&=(1<<bits)-1}}
+  const o=JSON.parse(new TextDecoder().decode(new Uint8Array(out)));
+  return {t:T[o.t]?o.t:'sakura',n:String(o.n||'').slice(0,10),r:String(o.r||'').slice(0,10),g:String(o.g||'').slice(0,40),j:String(o.j||'').slice(0,10)};
+ }catch(e){return null}
+}
+$('#copyBtn').onclick=async()=>{
+ const code=encode(cfg),who=cfg.r||'너';
+ const txt=`${josa(cfg.n||uname,'이가','가')} ${josa(who,'을','를')} 지켜주는 진묘수를 만들었어. 1,442년 동안 왕을 지킨 아이야.\n"${cfg.g||T[cfg.t].line}"\n\n'나만의 진묘수' 맨 아래 칸에 이 코드를 붙여 넣어 봐.\n${code}\n\n#나만의진묘수 #수호부적 #무령왕릉`;
+ $('#shareText').value=txt;$('#share').classList.add('on');if(A)G.from('#share',{y:40,opacity:0,duration:.6,ease:'power3.out'});
+ try{await navigator.clipboard.writeText(txt);$('#shareMsg').textContent='복사됐어요. 메신저에 붙여 넣어 보내세요.'}
+ catch(e){$('#shareMsg').textContent='자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사해 주세요.';$('#shareText').select()}
+};
+$('#shareX').onclick=()=>$('#share').classList.remove('on');
+$('#preview').onclick=()=>openGift(decode(encode(cfg)));
+
+/* ---------- receiver ---------- */
+let gD=0,gOpen=false;
+function openGift(g){
+ Object.assign(cfg,g);gD=0;gOpen=false;setTone();
+ $('#envTo').textContent=`${josa(g.n||'누군가','이가','가')} 보낸 수호 부적`;
+ const env=$('#env');if(G)G.set(env,{clearProps:'all'});env.style.opacity='';env.style.pointerEvents='';
+ $('#gbox').style.visibility='hidden';$('#letter').classList.remove('on');$('#gHint').textContent='봉투를 눌러 열어보세요';
+ const d=T[cfg.t];
+ new Swing($('#gbox'),d,{full:true,alt:d.n+' 풍경',onDing:v=>{if(!gOpen)return;gD+=v;$('#gHint').textContent=gD<2.2?'조금 더 흔들어 보세요':'';if(gD>=2.2&&!$('#letter').classList.contains('on'))showLetter()}});
+ go('gift');
+}
+$('#env').onclick=async()=>{
+ audio();ding(.5,1100);const env=$('#env');
+ if(A)G.to(env,{y:'60%',scale:.8,opacity:0,duration:.7,ease:'power2.in'});else env.style.opacity=0;
+ env.style.pointerEvents='none';await wait(400);
+ $('#gbox').style.visibility='visible';
+ if(A)G.from('#gbox .kr',{y:-window.innerHeight*.8,duration:1.8,ease:'elastic.out(1,.5)'});
+ await wait(1200);gOpen=true;$('#gbox').firstChild._sw.om=1.2;$('#gHint').textContent='풍경을 흔들어 메시지를 열어보세요';
+};
+function showLetter(){
+ const r=cfg.r||'그대';
+ $('#lFrom').textContent=`${josa(cfg.n||'누군가','이가','가')} ${r}에게 보낸 메시지`;
+ $('#lMsg').textContent=`"${cfg.g||T[cfg.t].line}"`;
+ $('#lType').textContent=`${josa(r,'을','를')} 지키는 ${cfg.j?cfg.j+', ':''}${typeName(cfg.t)}`;
+ $('#letter').classList.add('on');ding(.9,1320);
+ if(A)G.from('#letter',{y:80,opacity:0,duration:.9,ease:'power3.out'});
+}
+$('#lGo').onclick=()=>{$('#letter').classList.remove('on');cfg.n='';startDig()};
+
+/* ---------- AR: live camera when the page may use it, photo otherwise ---------- */
+let arUrl=null,arX=0,arY=0,arSw=null,stream=null,offX=0,offY=0,tX=0,tY=0,base=null,tilt=0,tiltT=0;
+const ar=$('#ar'),vid=$('#arVid');
+function placeAr(){const h=$('#arHost');h.style.left=(arX+offX)+'px';h.style.top=(arY+offY)+'px'}
+async function reqMotion(){try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)await DeviceMotionEvent.requestPermission();if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}}
+async function startLive(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});vid.srcObject=stream;await vid.play().catch(()=>{});return true}
+ catch(e){stream=null;return false}
+}
+function stopLive(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}vid.srcObject=null}
+const angd=(a,b)=>((a-b+540)%360)-180;
+function onOri(e){
+ if(e.alpha==null)return;
+ if(!base)base={a:e.alpha,b:e.beta};
+ const ppd=innerWidth/60;tX=Math.max(-innerWidth,Math.min(innerWidth,angd(e.alpha,base.a)*ppd));tY=Math.max(-innerHeight,Math.min(innerHeight,(e.beta-base.b)*ppd));
+}
+function onMot(e){
+ const g=e.accelerationIncludingGravity,a=e.acceleration;
+ if(g&&g.x!=null&&g.y!=null&&(Math.abs(g.x)+Math.abs(g.y))>3){let r=Math.atan2(g.x,g.y);if(Math.abs(r)>Math.PI/2)r-=Math.PI*Math.sign(r);tiltT=r}
+ if(arSw&&a&&a.x!=null)arSw.om=Math.max(-8,Math.min(8,arSw.om+a.x*.05));
+}
+function sensors(on){
+ const f=on?'addEventListener':'removeEventListener';
+ window[f]('deviceorientation',onOri);window[f]('devicemotion',onMot);
+ base=null;offX=offY=tX=tY=0;tilt=tiltT=0;
+}
+(function arLoop(){
+ if(ar.classList.contains('live')){offX+=(tX-offX)*.25;offY+=(tY-offY)*.25;tilt+=(tiltT-tilt)*.2;if(arSw)arSw.tilt=tilt;placeAr()}
+ requestAnimationFrame(arLoop);
+})();
+function hang(){
+ const d=T[cfg.t];
+ $('#arHost').style.transform=`translateX(-${d.tx*100}%)`;$('#grip').style.left=d.tx*100+'%';
+ arX=innerWidth/2;arY=Math.max(40,innerHeight*.1);placeAr();
+ arSw=new Swing($('#arK'),d,{full:true,th:.3,alt:d.n+' 풍경, 내 공간에 걸림'});
+ if(A)G.from('#arK .kr',{y:-innerHeight*.6,duration:1.8,ease:'elastic.out(1,.5)',onComplete:()=>{if(arSw)arSw.om=.8}});else arSw.om=.8;
+}
+$$('.arGo').forEach(b=>b.addEventListener('click',async()=>{
+ audio();const pm=reqMotion();const live=await startLive();await pm;
+ ar.classList.add('on');ar.classList.toggle('live',live);ar.classList.remove('hasbg');
+ $('#arHint').textContent=live?'카메라 속 공간에 풍경이 매달렸어요. 손끝으로 흔들거나 폰을 흔들어 보세요. 파란 점으로 위치를 옮겨요.':'이 화면에서는 실시간 카메라를 쓸 수 없어요. 사진을 찍으면 그 위에 풍경을 걸어 드려요.';
+ if(live)sensors(true);
+ hang();
+}));
+$('#arFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(arUrl)URL.revokeObjectURL(arUrl);arUrl=URL.createObjectURL(f);$('#arBg').src=arUrl;e.target.value='';ar.classList.add('hasbg');$('#arHint').textContent='파란 점을 끌어 걸 위치를 정하고, 풍경을 손끝으로 흔들어 보세요.'};
+$('#arSize').oninput=e=>$('#arK').style.setProperty('--sz',e.target.value+'svh');
+{let g=null;const gp=$('#grip');
+ gp.addEventListener('pointerdown',e=>{e.preventDefault();gp.setPointerCapture(e.pointerId);g={x:e.clientX-arX,y:e.clientY-arY}});
+ gp.addEventListener('pointermove',e=>{if(!g)return;arX=Math.max(20-offX,Math.min(innerWidth-20-offX,e.clientX-g.x));arY=Math.max(16-offY,Math.min(innerHeight*.7-offY,e.clientY-g.y));placeAr()});
+ gp.addEventListener('pointerup',()=>{g=null});gp.addEventListener('pointercancel',()=>{g=null});
+ gp.addEventListener('keydown',e=>{const k={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(k){e.preventDefault();arX+=k[0];arY+=k[1];placeAr()}});}
+const closeAr=()=>{ar.classList.remove('on','live','hasbg');sensors(false);stopLive();$('#arK').innerHTML='';arSw=null};
+$('#arX').onclick=closeAr;
+/* save a photo: background + chime drawn as it hangs now */
+let shotBlob=null,shotUrl=null;
+$('#arShot').onclick=async()=>{
+ if(!arSw)return;const d=T[cfg.t],dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;
+ const c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
+ const live=ar.classList.contains('live'),bg=live?vid:$('#arBg');
+ const bw=live?vid.videoWidth:bg.naturalWidth,bh=live?vid.videoHeight:bg.naturalHeight;
+ if(bw&&bh&&(live||ar.classList.contains('hasbg'))){const sc=Math.max(W/bw,H/bh);x.drawImage(bg,(W-bw*sc)/2,(H-bh*sc)/2,bw*sc,bh*sc)}else{const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#e9e3f7');gr.addColorStop(1,'#faf7f3');x.fillStyle=gr;x.fillRect(0,0,W,H)}
+ const im=arSw.el.querySelector('img'),r=arSw.el.getBoundingClientRect(),iw=im.naturalWidth,ih=im.naturalHeight,kw=r.width,kh=r.height;
+ x.save();x.translate(r.left+d.tx*kw,r.top);x.rotate(arSw.th+(arSw.tilt||0));
+ x.strokeStyle=d.cord;x.lineWidth=1.5;x.beginPath();x.moveTo(0,0);x.lineTo(0,-H*2);x.stroke();
+ x.drawImage(im,0,0,iw,ih*d.s,-d.tx*kw,0,kw,kh*d.s);
+ x.translate((d.sx-d.tx)*kw,kh*d.s);x.rotate(arSw.ph);
+ x.drawImage(im,0,ih*d.s,iw,ih*(1-d.s),-d.sx*kw,0,kw,kh*(1-d.s));x.restore();
+ x.font='600 15px Pretendard, sans-serif';const tag=`나만의 진묘수 · ${typeName(cfg.t)}`,tw=x.measureText(tag).width;
+ x.fillStyle='rgba(255,255,255,.92)';x.beginPath();if(x.roundRect)x.roundRect(16,H-56,tw+28,36,18);else x.rect(16,H-56,tw+28,36);x.fill();x.fillStyle='#2e2b36';x.fillText(tag,30,H-33);
+ $('#flash').classList.add('on');setTimeout(()=>$('#flash').classList.remove('on'),180);ding(.4,d.pitch*1.2);
+ shotBlob=await new Promise(res=>c.toBlob(res,'image/jpeg',.92));if(!shotBlob)return;
+ if(shotUrl)URL.revokeObjectURL(shotUrl);shotUrl=URL.createObjectURL(shotBlob);$('#shotImg').src=shotUrl;
+ let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([shotBlob],'jinmyosu.jpg',{type:'image/jpeg'})]}))}catch(e){}
+ $('#shotShare').hidden=!can;$('#shot').classList.add('on');
+};
+$('#shotShare').onclick=async()=>{try{await navigator.share({files:[new File([shotBlob],'jinmyosu.jpg',{type:'image/jpeg'})],title:'나만의 진묘수',text:'내 공간에 걸린 진묘수 풍경'})}catch(e){}};
+$('#shotX').onclick=()=>$('#shot').classList.remove('on');
+
+/* boot */
+const hg=decode(location.hash);if(hg){openExp();openGift(hg)}
+}
+</script>
+</body>
+</html>
